@@ -147,10 +147,11 @@ layer without one they say so and change nothing.
 ## Install
 
 The plug-in is the folder `layerfx/` with the Python file `layerfx.py` in
-it. It needs GIMP 3 with Python 3 plug-ins; it is tested with GIMP 3.2.6,
-the Flatpak org.gimp.GIMP from Flathub, which has them.
+it. It needs GIMP 3 with Python 3 plug-ins; it is tested with the native
+GIMP 3.2.8 of Ubuntu (on Debian and Ubuntu `sudo apt install gimp`, which
+has them).
 
-**GIMP 3 installed natively:** copy the folder into the `plug-ins` folder
+Copy the folder into the `plug-ins` folder
 of your GIMP profile and make the file executable, then restart GIMP:
 
     mkdir -p ~/.config/GIMP/3.2/plug-ins
@@ -161,9 +162,6 @@ On Windows the folder is `%APPDATA%\GIMP\3.2\plug-ins\`, on macOS
 `~/Library/Application Support/GIMP/3.2/plug-ins/`. Edit > Preferences >
 Folders > Plug-ins in GIMP shows the folders it reads.
 
-**The Flatpak (org.gimp.GIMP):** it uses the same profile folder,
-`~/.config/GIMP/3.2/plug-ins`, so the commands above work for it too.
-
 The folder name and the file name must stay `layerfx`. Uninstall by
 removing the folder.
 
@@ -171,7 +169,8 @@ removing the folder.
 
     tests/run.sh
 
-runs GIMP without a window, with a throwaway profile in `tests/output/`
+runs the native GIMP (`gimp-console-3.2` or `gimp-console` on the
+`PATH`) without a window, with a throwaway profile in `tests/output/`
 (your own GIMP profile and plug-ins are not used or changed), and prints
 PASS or FAIL for each case; it exits non-zero if a case fails or the
 plug-in printed a traceback or a warning. It needs no network and no
@@ -221,7 +220,6 @@ opens any effect's dialog and takes a screenshot of it.
 
     LFX_ONLY=stroke tests/run.sh   only the cases whose names contain "stroke"
     LFX_GUI=0 tests/run.sh         without the Broadway tests
-    GIMP_FLATPAK=0 tests/run.sh    with a native gimp-console-3.2 or gimp-console
 
 ## License
 

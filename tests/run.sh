@@ -1,20 +1,20 @@
 #!/bin/sh
 # Tests Layer Effects: installs the plug-in into a throwaway GIMP profile
 # in tests/output (GIMP3_DIRECTORY) and runs tests/gimp-test.py inside
-# GIMP without a window; then, if a headless Chrome and node are there,
+# the native GIMP without a window; then, if a headless Chrome and node are there,
 # the dialog and undo tests on a Broadway display (tests/gui/gui-test.sh).
 # GIMP runs isolated from your own folders (tests/isolate.sh, with
-# gimp-devtools/gimp-run.sh): HOME and the XDG folders inside its
-# Flatpak point into tests/output/gimp-home, so your GIMP profile,
-# plug-ins and ~/.var/app/org.gimp.GIMP are not used or changed. Before
+# gimp-devtools/gimp-run.sh): HOME and the XDG folders point into
+# tests/output/gimp-home, so your GIMP profile, plug-ins and caches are
+# not used or changed. Before
 # and after, it lists your folders of GIMP and the other apps
 # (gimp-devtools/snapshot.sh) and fails if anything there changed.
 #
 #   tests/run.sh                 all tests
 #   LFX_ONLY=stroke tests/run.sh   only the GIMP cases whose names match
 #   LFX_GUI=0 tests/run.sh       without the Broadway tests
-#   GIMP_FLATPAK=0 tests/run.sh  with a native GIMP 3 (gimp-console-3.2
-#                                or gimp-console on the PATH)
+#
+# Needs a native GIMP 3: gimp-console-3.2 or gimp-console on the PATH.
 #
 # Prints PASS or FAIL for each case and exits non-zero if any case fails
 # or if the plug-in printed a traceback, warnings or criticals.
@@ -40,27 +40,15 @@ mkdir -p "$profile/plug-ins/layerfx"
 cp "$src/layerfx/layerfx.py" "$profile/plug-ins/layerfx/layerfx.py"
 chmod 755 "$profile/plug-ins/layerfx/layerfx.py"
 
-if [ -z "$GIMP_FLATPAK" ]; then
-    if command -v flatpak >/dev/null 2>&1 && flatpak info org.gimp.GIMP >/dev/null 2>&1; then
-        GIMP_FLATPAK=1
-    else
-        GIMP_FLATPAK=0
-    fi
-fi
-
 # GIMP loads no fonts (--no-fonts): GIMP 3.2 can hang while loading
 # them. The text layer test runs in a second GIMP with fonts, with a
 # time limit.
 run_gimp () {
     fonts=$1
     script=$2
-    if [ "$GIMP_FLATPAK" = 1 ]; then
-        console=gimp-console-3.2
-    else
-        console=$(command -v gimp-console-3.2 || command -v gimp-console)
-        [ -n "$console" ] || { echo "LFX FAIL: no gimp-console on the PATH"; return 1; }
-    fi
-    gimp_run --timeout=1800 --filesystem="$src" \
+    console=$(command -v gimp-console-3.2 || command -v gimp-console)
+    [ -n "$console" ] || { echo "LFX FAIL: no gimp-console on the PATH"; return 1; }
+    gimp_run --timeout=1800 \
       --env=GIMP3_DIRECTORY="$profile" --env=LFX_ONLY="$LFX_ONLY" \
       --env=LFX_SRC="$src" --env=LFX_OUT="$out" -- \
       "$console" --no-interface ${fonts:+"$fonts"} --batch-interpreter python-fu-eval \
