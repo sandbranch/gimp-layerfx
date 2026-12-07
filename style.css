@@ -1,0 +1,210 @@
+/* gimp-layerfx: a page in the manner of a 2008 plug-in registry node:
+   cream paper, brown links, Verdana text, and a title with a glow on it. */
+
+:root {
+  --paper: #fbf9f2;
+  --sheet: #ffffff;
+  --ink: #3f3f3f;
+  --soft: #6e6a62;
+  --link: #6c420e;
+  --link-hover: #4a2c07;
+  --rule: #d8c380;
+  --stripe: #f8f2df;
+  --gold: #e8c94a;
+  --band1: #5a3610;
+  --band2: #8a5a1c;
+  --dock: #2b2b2b;
+  --dock-row: #333333;
+  --dock-ink: #dcdcdc;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.65 Verdana, "DejaVu Sans", Geneva, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: Helvetica, Arial, "Liberation Sans", sans-serif;
+  font-weight: normal;
+  margin: 0;
+}
+
+a:link, a:visited { color: var(--link); text-decoration: none; border-bottom: 1px dotted var(--rule); }
+a:hover { color: var(--link-hover); border-bottom-style: solid; }
+
+code, pre { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
+code { background: var(--stripe); padding: 0 0.25em; }
+pre {
+  background: #2b2b2b; color: #f1ead2; padding: 0.8em 1em; overflow-x: auto;
+  border-left: 4px solid var(--gold); margin: 0.7em 0;
+}
+pre code { background: none; padding: 0; font-size: 1em; }
+
+/* the band: brown, with the title glowing on it */
+.band {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0) 40%),
+    linear-gradient(100deg, var(--band1), var(--band2) 70%, #9b6a25);
+  border-bottom: 3px solid var(--gold);
+  color: #fff;
+}
+.band-inner { max-width: 1060px; margin: 0 auto; padding: 1.1em 24px 1.6em; }
+.crumbs { margin: 0 0 1.1em; font-size: 0.82em; color: #e9d9b5; }
+.crumbs a:link, .crumbs a:visited { color: #fff3d4; border-bottom-color: rgba(255,243,212,0.4); }
+.crumbs span { padding: 0 0.3em; }
+
+.glow {
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: #fff;
+  /* outer glow, then a drop shadow below it, as layers in a group */
+  text-shadow:
+    0 0 6px rgba(255, 214, 90, 0.95),
+    0 0 18px rgba(232, 201, 74, 0.75),
+    3px 5px 4px rgba(30, 15, 0, 0.55);
+}
+.tagline { margin: 0.6em 0 0; max-width: 38em; color: #fbf0d6; font-size: 1.02em; }
+
+/* the page: one sheet with a sidebar, like the registry's node page */
+.page {
+  max-width: 1060px; margin: 0 auto; padding: 0 24px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 0 32px;
+}
+.node {
+  background: var(--sheet);
+  border: 1px solid #efe7cf; border-top: 0;
+  padding: 1.6em 2.2em 2em;
+  min-width: 0;
+}
+.sidebar { padding-top: 1.6em; font-size: 0.9em; }
+
+.submitted { color: var(--soft); font-size: 0.9em; margin: 0 0 1.2em; }
+
+.lead { font-size: 1.08em; }
+
+section { margin-top: 2.2em; }
+section h2 {
+  font-size: 1.6em; color: #2e2a22;
+  padding-bottom: 0.2em; border-bottom: 1px solid var(--rule); margin-bottom: 0.7em;
+}
+section h3 { font-size: 1.2em; margin: 1.3em 0 0.4em; color: #2e2a22; }
+
+/* attachment table, as registry nodes listed their files */
+table { border-collapse: collapse; width: 100%; margin: 0.8em 0 1.2em; }
+th, td { text-align: left; vertical-align: top; padding: 0.35em 0.6em; }
+thead th { border-bottom: 2px solid var(--stripe); font-weight: bold; font-size: 0.9em; }
+tbody tr { border-top: 1px solid var(--stripe); border-bottom: 1px solid var(--stripe); }
+tbody tr:nth-child(odd) { background: var(--paper); }
+.attachments { font-size: 0.92em; }
+.attachments a { border-bottom: 0; }
+
+.fx th[scope="row"] { white-space: nowrap; font-family: Helvetica, Arial, sans-serif; font-size: 1.05em; color: #2e2a22; }
+.fx td:last-child { white-space: nowrap; }
+.fx .reapply th, .fx .reapply td { font-style: italic; }
+.mode {
+  display: inline-block; font-size: 0.8em; line-height: 1.5;
+  padding: 0 0.5em; border: 1px solid #c9bd9b; background: #fffdf6; color: #4a4030;
+}
+
+.menu { font-family: Helvetica, Arial, sans-serif; font-weight: bold; color: #2e2a22; white-space: nowrap; }
+
+.note { color: var(--soft); font-size: 0.92em; }
+
+ul.leaf { padding-left: 1.2em; margin: 0.5em 0 1em; }
+ul.leaf li { margin: 0.35em 0; }
+ul.leaf li::marker { content: "\25B8\00A0"; color: var(--band2); }
+
+/* the Layers dock diagram */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.6em; align-items: start; }
+.layers { margin: 0.3em 0 0; }
+.dock {
+  background: var(--dock); color: var(--dock-ink);
+  font: 13px/1.3 "DejaVu Sans", Verdana, sans-serif;
+  border: 1px solid #1a1a1a; box-shadow: 3px 4px 0 rgba(90, 54, 16, 0.25);
+}
+.dock-head { padding: 0.45em 0.7em; background: #232323; border-bottom: 1px solid #1a1a1a; font-weight: bold; }
+.dock ul { list-style: none; margin: 0; padding: 0; }
+.dock li {
+  display: flex; align-items: center; gap: 0.45em;
+  padding: 0.28em 0.6em; border-bottom: 1px solid #262626; background: var(--dock-row);
+}
+.dock li.in { padding-left: 1.7em; }
+.dock li.me { background: #4b3a1f; }
+.dock .nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock .md { font-size: 0.85em; color: #a9a9a9; white-space: nowrap; }
+.eye { width: 13px; height: 8px; border: 1.5px solid #bbb; border-radius: 50% / 60%; position: relative; flex: none; }
+.eye::after { content: ""; position: absolute; left: 3px; top: 1px; width: 3px; height: 3px; background: #bbb; border-radius: 50%; }
+.tri { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid #bbb; flex: none; }
+.th {
+  width: 22px; height: 22px; flex: none; border: 1px solid #111;
+  background-color: #999;
+  background-image:
+    linear-gradient(45deg, #666 25%, transparent 25%, transparent 75%, #666 75%),
+    linear-gradient(45deg, #666 25%, transparent 25%, transparent 75%, #666 75%);
+  background-size: 8px 8px; background-position: 0 0, 4px 4px;
+  font: bold 15px/20px Helvetica, Arial, sans-serif; text-align: center; color: #fff;
+}
+.th-hi { box-shadow: inset 3px 3px 0 #f4f4f4; }
+.th-sh { box-shadow: inset -3px -3px 0 #222; }
+.th-is { box-shadow: inset 2px 2px 4px #111; }
+.th-me { background: #3060c0; color: #fff; }
+.th-st { box-shadow: inset 0 0 0 3px #fff; }
+.th-og { box-shadow: inset 0 0 6px 3px #ffe58a; }
+.th-ds { box-shadow: inset -2px -4px 5px #111; }
+.th-bg { background: #c5cbd3; }
+.layers figcaption { font-size: 0.8em; color: var(--soft); margin-top: 0.6em; }
+
+.status {
+  background: #fcf6e2; border-left: 4px solid var(--gold);
+  padding: 0.7em 1em;
+}
+ol.steps { padding-left: 1.5em; }
+ol.steps li { margin: 0.5em 0; }
+ol.steps li::marker { font-family: Helvetica, Arial, sans-serif; font-weight: bold; color: var(--band2); }
+
+dl.log { margin: 0.5em 0 1em; display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 0.45em 1em; }
+dl.log dt { font-family: Helvetica, Arial, sans-serif; font-weight: bold; color: var(--band2); }
+dl.log dd { margin: 0; }
+
+.terms {
+  margin: 2.4em 0 0; padding-top: 0.8em; border-top: 1px solid var(--stripe);
+  font-size: 0.85em; color: var(--soft);
+}
+.terms span { display: inline-block; margin-right: 1.4em; }
+
+.sidebar .block { margin-bottom: 1.8em; }
+.sidebar h2 {
+  font-size: 1.15em; color: #2e2a22;
+  padding-bottom: 0.25em; border-bottom: 1px solid var(--rule); margin-bottom: 0.4em;
+}
+.sidebar p { margin: 0.5em 0; }
+.small { font-size: 0.88em; color: var(--soft); }
+
+.foot { max-width: 1060px; margin: 0 auto; padding: 1.5em 24px 3em; text-align: center; color: var(--soft); font-size: 0.85em; }
+
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; }
+  .sidebar { padding: 1.4em 0 0; }
+  .split { grid-template-columns: 1fr; }
+  .layers { max-width: 340px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 14.5px; }
+  .page { padding: 0; }
+  .node { padding: 1.2em 1em 1.6em; border-left: 0; border-right: 0; }
+  .sidebar { padding: 1.4em 1em 0; }
+  .band-inner { padding: 0.9em 1em 1.3em; }
+  .fx thead { display: none; }
+  .fx tr { display: block; padding: 0.4em 0.2em; }
+  .fx th, .fx td { display: block; padding: 0.1em 0.4em; }
+  .fx td:last-child { white-space: normal; }
+  dl.log { grid-template-columns: 1fr; gap: 0.1em; }
+  dl.log dd { margin-bottom: 0.6em; }
+}

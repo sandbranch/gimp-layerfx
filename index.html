@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer Effects for GIMP 3 (layerfx, sandbranch port)</title>
+<meta name="description" content="Drop shadows, glows, bevels, satin, strokes and overlays for GIMP 3, each on a layer of its own that can be rebuilt later. A port of Jonathan Stipe's layerfx from the old GIMP Plugin Registry.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Layer Effects for GIMP 3 (layerfx)">
+<meta property="og:description" content="Jonathan Stipe's layerfx, carried on for GIMP 3 and Python 3: ten layer styles plus Reapply Effects, each effect a layer of its own.">
+<meta property="og:url" content="https://sandbranch.github.io/gimp-layerfx/">
+<meta property="og:image" content="https://sandbranch.github.io/gimp-layerfx/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band">
+  <div class="band-inner">
+    <p class="crumbs"><a href="https://github.com/sandbranch">sandbranch</a> <span>&rsaquo;</span> GIMP 3 plug-ins <span>&rsaquo;</span> gimp-layerfx</p>
+    <h1 class="glow">Layer Effects</h1>
+    <p class="tagline">layerfx for GIMP 3: drop shadows, glows, bevels, satin, strokes and overlays, each on a layer of its own.</p>
+  </div>
+</header>
+
+<div class="page">
+
+<main class="node">
+
+  <p class="submitted">Ported to GIMP 3 and Python 3 in 2026 by David (<a href="https://github.com/sandbranch">sandbranch</a>).
+  Original by <strong>Jonathan Stipe</strong> (JonStipe), first posted January 24, 2008 on the GIMP Plugin Registry.</p>
+
+  <table class="attachments">
+    <thead><tr><th>File</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/sandbranch/gimp-layerfx/blob/main/layerfx/layerfx.py"><code>layerfx/layerfx.py</code></a></td><td>the GIMP 3 plug-in</td></tr>
+      <tr><td><a href="https://github.com/sandbranch/gimp-layerfx/blob/main/original/layerfx.2.8.py"><code>original/layerfx.2.8.py</code></a></td><td>Jonathan Stipe's original, kept unchanged</td></tr>
+      <tr><td><a href="https://github.com/sandbranch/gimp-layerfx/blob/main/COPYING"><code>COPYING</code></a></td><td>GNU GPL, version 3</td></tr>
+    </tbody>
+  </table>
+
+  <p class="lead">Layer styles for GIMP 3, as in other image editors. Each effect is built as a layer of its
+  own, with its own blend mode and opacity, next to the layer it belongs to. The settings stay with
+  the effect, so the effects can be rebuilt after the layer has changed: a text edited, a shape repainted.</p>
+
+  <section id="effects">
+    <h2>The effects</h2>
+    <p>All are in <span class="menu">Layer &rsaquo; Layer Effects</span> and in the context menu of the
+    Layers dialog (<span class="menu">Layer Effects</span>).</p>
+    <table class="fx">
+      <thead><tr><th>Effect</th><th>Makes</th><th>Mode</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Drop Shadow</th><td>a shadow below the layer, moved away from the light</td><td><span class="mode">Multiply</span></td></tr>
+        <tr><th scope="row">Inner Shadow</th><td>a shadow inside the layer's edge, from the edge or the centre</td><td><span class="mode">Multiply</span></td></tr>
+        <tr><th scope="row">Outer Glow</th><td>a glow around the layer, in a colour or a gradient</td><td><span class="mode">Screen</span></td></tr>
+        <tr><th scope="row">Inner Glow</th><td>a glow inside the edge, in a colour or a gradient</td><td><span class="mode">Screen</span></td></tr>
+        <tr><th scope="row">Bevel and Emboss</th><td>a highlight and a shadow layer: outer and inner bevel, emboss, pillow emboss, with a texture</td><td><span class="mode">Screen</span> <span class="mode">Multiply</span></td></tr>
+        <tr><th scope="row">Satin</th><td>satin like shading inside the layer</td><td><span class="mode">Multiply</span></td></tr>
+        <tr><th scope="row">Stroke</th><td>an outline inside, centred on or outside the edge, in a colour, a gradient or a pattern</td><td><span class="mode">Normal</span></td></tr>
+        <tr><th scope="row">Color Overlay</th><td>a colour over the layer's shape</td><td><span class="mode">Normal</span></td></tr>
+        <tr><th scope="row">Gradient Overlay</th><td>a gradient over the layer's shape</td><td><span class="mode">Normal</span></td></tr>
+        <tr><th scope="row">Pattern Overlay</th><td>a pattern over the layer's shape</td><td><span class="mode">Normal</span></td></tr>
+        <tr class="reapply"><th scope="row">Reapply Effects</th><td>rebuilds all effects of the layer with their settings</td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Mode is the default blend mode. The options are those of the original: opacity, blend
+    mode (21 modes), size, spread or choke, contour (12 curves), noise, angle and distance, knockout, and
+    <b>Merge with layer</b>, which merges the effect into the layer instead of making a layer of its own
+    (it cannot be reapplied then). <b>Preview</b> in each dialog builds the effect in the image while the
+    dialog is open.</p>
+  </section>
+
+  <section id="built">
+    <h2>How the effects are built</h2>
+    <div class="split">
+      <div>
+        <p>The layer and its effect layers go into a layer group named
+        <code>&lt;layer&gt;-with-effects</code>, in <b>Pass Through</b> mode, so that each effect blends
+        with the image below it: a Multiply shadow darkens the background, a Screen glow lightens it.
+        Effect layers are ordinary layers that can be painted on, masked, hidden or moved.</p>
+        <p>Inside the group the effects keep a fixed order, top to bottom: Bevel and Emboss (highlight,
+        then shadow), Stroke, Inner Shadow, Inner Glow, Satin, the three overlays, the layer, an outside
+        Stroke, Outer Glow, Drop Shadow. An effect applied again replaces the old one where it is, also if
+        you moved it.</p>
+        <p>The settings of each effect are stored on its layer (a parasite named
+        <code>layerfx-effect</code>, as JSON) and are saved in XCF files. Opening an effect's dialog for a
+        layer that has that effect shows its settings, and <b>Reapply Effects</b> rebuilds every effect
+        of the layer with them, for example after editing a text layer.</p>
+      </div>
+      <figure class="layers" aria-labelledby="layers-cap">
+        <div class="dock">
+          <div class="dock-head">Layers</div>
+          <ul>
+            <li class="group"><span class="eye"></span><span class="tri"></span><span class="nm">Title-with-effects</span><span class="md">Pass Through</span></li>
+            <li class="in"><span class="eye"></span><span class="th th-hi"></span><span class="nm">Title-highlight</span><span class="md">Screen</span></li>
+            <li class="in"><span class="eye"></span><span class="th th-sh"></span><span class="nm">Title-shadow</span><span class="md">Multiply</span></li>
+            <li class="in"><span class="eye"></span><span class="th th-is"></span><span class="nm">Title-innershadow</span><span class="md">Multiply</span></li>
+            <li class="in me"><span class="eye"></span><span class="th th-me">T</span><span class="nm">Title</span><span class="md">Normal</span></li>
+            <li class="in"><span class="eye"></span><span class="th th-st"></span><span class="nm">Title-stroke</span><span class="md">Normal</span></li>
+            <li class="in"><span class="eye"></span><span class="th th-og"></span><span class="nm">Title-outerglow</span><span class="md">Screen</span></li>
+            <li class="in"><span class="eye"></span><span class="th th-ds"></span><span class="nm">Title-dropshadow</span><span class="md">Multiply</span></li>
+            <li><span class="eye"></span><span class="th th-bg"></span><span class="nm">Background</span><span class="md">Normal</span></li>
+          </ul>
+        </div>
+        <figcaption id="layers-cap">A text layer called <i>Title</i> with five effects (the Stroke set to
+        outside), in the order the plug-in keeps them. Drawn for this page from that order and the
+        plug-in's layer names; it is not a screenshot.</figcaption>
+      </figure>
+    </div>
+    <p>The effects work on RGB and grayscale images of every precision (8, 16 and 32 bit integer, 16 and
+    32 bit floating point, linear or perceptual), on layers with offsets, with layer masks (the mask is
+    part of the shape) and on text layers. Drop Shadow, Outer Glow, Bevel and Emboss, Satin and Stroke
+    need a layer with an alpha channel, as in the original; for a layer without one they say so and change
+    nothing.</p>
+  </section>
+
+  <section id="install">
+    <h2>How to install</h2>
+    <p class="status"><b>Release status:</b> the first release, 0.1.0, is being prepared and is not
+    published yet. Until then, take the plug-in from the repository. There is nothing to build: it is one
+    Python file in a folder.</p>
+    <ol class="steps">
+      <li>Get the source: <code>git clone https://github.com/sandbranch/gimp-layerfx.git</code>, or
+      <a href="https://github.com/sandbranch/gimp-layerfx/archive/refs/heads/main.zip">download it as a zip</a>
+      and unpack it.</li>
+      <li>Copy the folder <code>layerfx/</code> into the <code>plug-ins</code> folder of your GIMP profile and
+      make the file executable:
+<pre><code>mkdir -p ~/.config/GIMP/3.2/plug-ins
+cp -r layerfx ~/.config/GIMP/3.2/plug-ins/
+chmod +x ~/.config/GIMP/3.2/plug-ins/layerfx/layerfx.py</code></pre></li>
+      <li>Restart GIMP. The effects appear in <span class="menu">Layer &rsaquo; Layer Effects</span> and in
+      the Layers dialog's context menu.</li>
+    </ol>
+    <p>On Windows the folder is <code>%APPDATA%\GIMP\3.2\plug-ins\</code>, on macOS
+    <code>~/Library/Application Support/GIMP/3.2/plug-ins/</code>. <span class="menu">Edit &rsaquo; Preferences
+    &rsaquo; Folders &rsaquo; Plug-ins</span> in GIMP shows the folders it reads. The folder name and the file
+    name must stay <code>layerfx</code>. Uninstall by removing the folder.</p>
+
+    <h3>Requirements</h3>
+    <ul class="leaf">
+      <li>GIMP 3 with Python 3 plug-ins. Tested with the native GIMP 3.2.8 of Ubuntu; on Debian and
+      Ubuntu, <code>sudo apt install gimp</code> has them.</li>
+      <li>RGB or grayscale images. Indexed images are refused with a message.</li>
+    </ul>
+  </section>
+
+  <section id="differences">
+    <h2>Differences from layerfx 2.8</h2>
+    <ul class="leaf">
+      <li><b>One group per layer.</b> 2.8 wrapped the layer and each new effect in a new group, so several
+      effects nested groups. Here there is one Pass Through group per layer, in a fixed order.</li>
+      <li><b>Ramps without steps, in one go.</b> 2.8 grew or shrank the selection one pixel at a time and
+      filled each step with the next grey: slow for large sizes, and an 8-bit staircase. Here the ramps come
+      from a Euclidean distance transform of the layer's alpha (<code>gegl:distance-transform</code>), in
+      floating point. On discs and rectangles they are within 0.22 of a step of the original on average,
+      0.66 at most. An effect on a 12 megapixel layer takes about 3 to 5 seconds.</li>
+      <li><b>Contours in floating point,</b> with GIMP's curve algorithm, applied to the plain mask values.</li>
+      <li><b>GIMP 3 means for removed procedures:</b> <code>gegl:bump-map</code>,
+      <code>gegl:noise-hsv</code>, <code>gegl:gaussian-blur</code> and <code>Gimp.GroupLayer</code> stand in
+      for the GIMP 2 plug-ins and calls the original used.</li>
+      <li><b>Blend modes</b> are GIMP 3's modes of the same names, which blend in linear light, so results can
+      look slightly different from GIMP 2.8.</li>
+      <li><b>Semi-transparent layers</b> get even results: a layer at 50&nbsp;% gets a shadow at 50&nbsp;%, and
+      Knockout removes the shadow or glow under the whole layer.</li>
+      <li><b>Reapply</b> finds the effects by their parasites, keeps hidden effect layers hidden and your order,
+      and the parasites are saved with the image (2.8's were not persistent).</li>
+      <li><b>Undo:</b> the whole effect is one step in the undo history; preview layers are removed on Cancel.</li>
+      <li><b>Refusals are messages, never tracebacks.</b></li>
+    </ul>
+    <p>The full list, with the procedure names and arguments for scripts, is in the
+    <a href="https://github.com/sandbranch/gimp-layerfx#differences-from-layerfx-28">README</a>.</p>
+  </section>
+
+  <section id="tests">
+    <h2>Tests</h2>
+    <p><code>tests/run.sh</code> runs the native GIMP without a window, with a throwaway profile, and prints
+    PASS or FAIL for each case. The cases check every procedure's arguments against the original, the ramps
+    against the original's grow-by-one-pixel loop, each effect's layers and pixels, Merge with layer,
+    Reapply (also after saving and loading an XCF), every precision, every blend mode, contour and gradient
+    type, the preview, the refusals and a text layer. With a headless Chrome and node 22 it also drives the
+    real dialogs on a Broadway display through
+    <a href="https://github.com/sandbranch/gimp-devtools">gimp-devtools</a>.</p>
+  </section>
+
+  <section id="updates">
+    <h2>Updates</h2>
+    <dl class="log">
+      <dt>2026</dt>
+      <dd><b>Ported to GIMP 3 and Python 3</b> (sandbranch): one Pass Through group per layer, ramps from a
+      distance transform, settings saved in XCF files, a test suite. Release 0.1.0 is being prepared.</dd>
+      <dt>4/12/2012</dt>
+      <dd>The Python version uses layer groups (GIMP 2.7 or later, tested with 2.8rc1): <code>layerfx.2.8.py</code>,
+      the file this port starts from.</dd>
+      <dt>6/9/2009</dt>
+      <dd>Stroke supports gradients and patterns. Better undo handling.</dd>
+      <dt>11/15/2008</dt>
+      <dd>Live preview, and the new <b>Reapply Effects</b>.</dd>
+      <dt>07/19/2008</dt>
+      <dd>Patterns can be scaled in Pattern Overlay.</dd>
+      <dt>07/08/2008</dt>
+      <dd>Rewritten as a Python plug-in: preview, and effects that remember their settings.</dd>
+      <dt>03/02/2008</dt>
+      <dd>Grayscale support.</dd>
+      <dt>1/24/2008</dt>
+      <dd>First posted on the GIMP Plugin Registry as a Script-Fu, tested with GIMP 2.4.2.</dd>
+    </dl>
+    <p class="note">The dates before 2026 are Jonathan Stipe's own, from the registry page as the
+    <a href="https://web.archive.org/web/20160101233119/https://registry.gimp.org/node/186">Wayback Machine</a>
+    kept it.</p>
+  </section>
+
+  <p class="terms">
+    <span><b>Code License:</b> GPL v3 or later</span>
+    <span><b>GIMP Version:</b> 3.2</span>
+    <span><b>Scripting Engine:</b> Python 3</span>
+    <span><b>Tags:</b> shadow, glow, bevel, emboss, satin, stroke, overlay, layer effects</span>
+  </p>
+
+</main>
+
+<aside class="sidebar">
+  <div class="block">
+    <h2>On this page</h2>
+    <ul class="leaf">
+      <li><a href="#effects">The effects</a></li>
+      <li><a href="#built">How the effects are built</a></li>
+      <li><a href="#install">How to install</a></li>
+      <li><a href="#differences">Differences from 2.8</a></li>
+      <li><a href="#tests">Tests</a></li>
+      <li><a href="#updates">Updates</a></li>
+    </ul>
+  </div>
+  <div class="block">
+    <h2>Links</h2>
+    <ul class="leaf">
+      <li><a href="https://github.com/sandbranch/gimp-layerfx">Source on GitHub</a></li>
+      <li><a href="https://github.com/sandbranch/gimp-layerfx/issues">Issues and bug reports</a></li>
+      <li><a href="https://github.com/sandbranch/gimp-layerfx#readme">README</a></li>
+    </ul>
+  </div>
+  <div class="block credits">
+    <h2>Credits</h2>
+    <p><b>Jonathan Stipe</b> wrote GIMP Layer Effects (2008 to 2012), first as Script-Fu, then as a
+    Python plug-in, for GIMP 2.</p>
+    <ul class="leaf">
+      <li><a href="https://web.archive.org/web/20160101233119/https://registry.gimp.org/node/186">The original
+      registry page</a> (archived)</li>
+      <li><a href="https://github.com/earl-kent/layerfx">earl-kent/layerfx</a>, the mirror of its code and page</li>
+    </ul>
+    <p>GIMP 3 port: David, <a href="https://github.com/sandbranch">sandbranch</a>, 2026.</p>
+    <p class="small">GIMP Layer Effects, Copyright (c) 2008 Jonathan Stipe; port to GIMP 3 copyright 2026
+    David. Free software under the GNU General Public License, version 3 or later.</p>
+  </div>
+</aside>
+
+</div>
+
+<footer class="foot">
+  <p>gimp-layerfx is a <a href="https://github.com/sandbranch">sandbranch</a> project, carrying on
+  Jonathan Stipe's layerfx. Not affiliated with the GIMP project.</p>
+</footer>
+
+</body>
+</html>
