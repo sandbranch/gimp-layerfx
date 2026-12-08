@@ -118,9 +118,17 @@
 
   <section id="install">
     <h2>How to install</h2>
-    <p class="status"><b>Release status:</b> the first release, 0.1.0, is being prepared and is not
-    published yet. Until then, take the plug-in from the repository. There is nothing to build: it is one
-    Python file in a folder.</p>
+    <p>Download release 0.1.0,
+    <a href="https://github.com/sandbranch/gimp-layerfx/releases/download/v0.1.0/gimp-layerfx-0.1.0.zip"><code>gimp-layerfx-0.1.0.zip</code></a>
+    (<a href="https://github.com/sandbranch/gimp-layerfx/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>,
+    <a href="https://github.com/sandbranch/gimp-layerfx/releases/tag/v0.1.0">release notes</a>),
+    unpack it into GIMP's plug-in folder, then restart GIMP:</p>
+<pre><code>mkdir -p ~/.config/GIMP/3.2/plug-ins
+unzip gimp-layerfx-0.1.0.zip -d ~/.config/GIMP/3.2/plug-ins</code></pre>
+    <p class="status">Python only, nothing to build; GIMP 3.2 with its Python support. Checked with
+    GIMP 3.2.8 on Ubuntu 26.04.1 LTS. <code>INSTALL.txt</code> in the folder has the Windows and macOS
+    folders.</p>
+    <p>Or take the plug-in from the repository: it is one Python file in a folder.</p>
     <ol class="steps">
       <li>Get the source: <code>git clone https://github.com/sandbranch/gimp-layerfx.git</code>, or
       <a href="https://github.com/sandbranch/gimp-layerfx/archive/refs/heads/main.zip">download it as a zip</a>
@@ -189,7 +197,7 @@ chmod +x ~/.config/GIMP/3.2/plug-ins/layerfx/layerfx.py</code></pre></li>
     <dl class="log">
       <dt>2026</dt>
       <dd><b>Ported to GIMP 3 and Python 3</b> (sandbranch): one Pass Through group per layer, ramps from a
-      distance transform, settings saved in XCF files, a test suite. Release 0.1.0 is being prepared.</dd>
+      distance transform, settings saved in XCF files, a test suite. Released as 0.1.0.</dd>
       <dt>4/12/2012</dt>
       <dd>The Python version uses layer groups (GIMP 2.7 or later, tested with 2.8rc1): <code>layerfx.2.8.py</code>,
       the file this port starts from.</dd>
