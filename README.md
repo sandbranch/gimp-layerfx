@@ -144,6 +144,19 @@ layer without one they say so and change nothing.
 - **Noise** comes from `gegl:noise-hsv`, with a new random pattern each
   time the effect is built, as in 2.8.
 
+## Download
+
+[Release 0.1.0](https://github.com/sandbranch/gimp-layerfx/releases/tag/v0.1.0): download
+[`gimp-layerfx-0.1.0.zip`](https://github.com/sandbranch/gimp-layerfx/releases/download/v0.1.0/gimp-layerfx-0.1.0.zip) and unpack it into
+GIMP's plug-in folder, then restart GIMP:
+
+    mkdir -p ~/.config/GIMP/3.2/plug-ins
+    unzip gimp-layerfx-0.1.0.zip -d ~/.config/GIMP/3.2/plug-ins
+
+Python only, nothing to build; GIMP 3.2 with its Python support. Checked
+with GIMP 3.2.8 on Ubuntu 26.04.1 LTS. `INSTALL.txt` in the folder has
+the Windows and macOS folders. Or install from the repository as below.
+
 ## Install
 
 The plug-in is the folder `layerfx/` with the Python file `layerfx.py` in
